@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - MegaOffers_Mart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1><i>MegaOffers_Mart<i></h1>
+        <input type="text" id="search" placeholder="Search products..." style="visibility:hidden;width:0;">
+        <div class="header-right">
+            <div id="authArea"></div>
+            <div class="cart-icon" onclick="window.location.href='index.html'">🏠</div>
+        </div>
+    </header>
+
+    <main style="max-width: 900px; margin: 2rem auto;">
+        <h2 style="margin-bottom:1rem;">My Orders</h2>
+        <div id="ordersContainer"></div>
+    </main>
+
+    <div id="toast">added to cart</div>
+
+    <script src="script.js"></script>
+    <script>
+        // Ensure user is logged in
+        const user = JSON.parse(localStorage.getItem('loggedInUser'));
+        if (!user) { window.location.href = 'login.html'; }
+
+        // Render auth profile
+        if (typeof renderAuthArea === 'function') renderAuthArea();
+
+        // Load and display orders for this user
+        const allOrders = JSON.parse(localStorage.getItem('orders') || '[]');
+        const myOrders = allOrders.filter(o => o.userEmail === user.email).sort((a,b)=> b.id - a.id);
+        const container = document.getElementById('ordersContainer');
+
+        if (myOrders.length === 0) {
+            container.innerHTML = '<p>No orders yet. <a href="index.html">Shop now</a>.</p>';
+        } else {
+            myOrders.forEach(order => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                const itemsHtml = order.items.map(i => `<li>${i.name} ×${i.qty} - ₹${Math.round(i.price*83)*i.qty}</li>`).join('');
+                div.innerHTML = `
+                    <h3>Order #${order.id}</h3>
+                    <p>Placed: ${new Date(order.placedAt).toLocaleString()}</p>
+                    <ul style="margin: .5rem 0 1rem 1.2rem;">${itemsHtml}</ul>
+                    <strong>Total: ₹${Math.round(order.total*83)}</strong>
+                `;
+                container.appendChild(div);
+            });
+        }
+    </script>
+</body>
+
+</html>

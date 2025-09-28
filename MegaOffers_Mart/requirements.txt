@@ -1,0 +1,44 @@
+# E-Commerce Website Dependencies
+# Frontend Dependencies (CDN-based, no installation required)
+# - Swiper.js for image carousel
+# - HTML5, CSS3, JavaScript (ES6+)
+
+# Development Dependencies (if using Node.js for build tools)
+# Uncomment if using build tools like Webpack, Vite, etc.
+# webpack@5.88.0
+# webpack-cli@5.1.4
+# webpack-dev-server@4.15.1
+
+# Python Dependencies (if using Python for backend/server)
+# Uncomment if implementing Python backend
+# flask==2.3.3
+# flask-cors==4.0.0
+# python-dotenv==1.0.0
+
+# Database Dependencies (if using databases)
+# Uncomment if implementing database functionality
+# sqlite3 (built-in with Python)
+# pymongo==4.5.0 (for MongoDB)
+# mysql-connector-python==8.1.0 (for MySQL)
+
+# Testing Dependencies
+# Uncomment if implementing testing
+# pytest==7.4.2
+# selenium==4.15.0
+# jest==29.7.0
+
+# Documentation Dependencies
+# Uncomment if generating documentation
+# sphinx==7.1.2
+# mkdocs==1.5.2
+
+# Presentation Generation
+python-pptx==1.0.2
+
+# Note: This is a frontend-only e-commerce website using:
+# - HTML5 for structure
+# - CSS3 for styling
+# - Vanilla JavaScript for functionality
+# - Swiper.js (CDN) for image carousel
+# - LocalStorage for data persistence
+# - No server-side dependencies required for basic functionality

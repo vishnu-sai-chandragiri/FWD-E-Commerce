@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaOffers_Mart - E-Commerce Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <h1> <i>MegaOffers_Mart</i></h1>
+        <input type="text" id="search" placeholder="Search products...">
+        <div class="header-right">
+            <div id="authArea">
+                <a href="login.html" class="auth-btn">Login</a>
+                <a href="signup.html" class="auth-btn">Sign Up</a>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Products Slider -->
+    <section class="featured">
+        <h2>Featured Products</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="featured-slider"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <nav>
+        <button class="filter-btn" data-category="all">All</button>
+        <button class="filter-btn" data-category="electronics">Electronics</button>
+        <button class="filter-btn" data-category="fashion">Fashion</button>
+        <button class="filter-btn" data-category="home">Home</button>
+        <button class="filter-btn" data-category="accessories">Accessories</button>
+    </nav>
+
+    <!-- Product Grid -->
+    <main id="product-list"></main>
+
+    <!-- Cart Sidebar -->
+    <aside id="cart">
+        <span class="cart-close" onclick="toggleCart()">❌</span>
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <p>Total: <span id="cart-total">₹0</span></p>
+            <button onclick="checkout()">Order Now</button>
+        </div>
+    </aside>
+
+    <!-- Product Details Modal -->
+    <div id="product-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">❌</span>
+            <img id="modal-img" src="" alt="">
+            <h3 id="modal-name"></h3>
+            <p id="modal-desc"></p>
+            <div class="price" id="modal-price"></div>
+            <button class="add-btn" id="modal-add-cart">Add to Cart</button>
+
+            <div class="reviews">
+                <h4>Reviews & Ratings</h4>
+                <div id="review-list"></div>
+                <div class="review-form">
+                    <h5>Add a Review</h5>
+                    <input type="text" id="reviewer" placeholder="Your Name">
+                    <select id="rating">
+            <option value="5">⭐⭐⭐⭐⭐</option>
+            <option value="4">⭐⭐⭐⭐</option>
+            <option value="3">⭐⭐⭐</option>
+            <option value="2">⭐⭐</option>
+            <option value="1">⭐</option>
+          </select>
+                    <textarea id="review-text" placeholder="Write your review..."></textarea>
+                    <button onclick="addReview()">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast">added to cart</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
